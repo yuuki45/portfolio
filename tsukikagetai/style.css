@@ -39,6 +39,7 @@ p, li div, figcaption { text-wrap: pretty; }
 .tobira h1 .line::before { content: attr(data-t); position: absolute; inset: 0; z-index: -1; color: var(--yamabuki-shade); text-shadow: var(--long); }
 .tobira h1 .gone::before { opacity: 0; animation: gone 2.2s .7s ease-in both; }
 @keyframes gone { from { opacity: 1; } to { opacity: 0; } }
+.tobira .lead strong { display: block; font: 800 24px/1.5 var(--mincho); margin-bottom: 10px; }
 .tokuho { position: absolute; left: 0; top: calc(var(--h) * .065); background: var(--shu); color: #fff; padding: 14px 34px 14px var(--edge); clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
 .tokuho strong { display: block; font: 800 clamp(26px, 2.7vw, 42px)/1.2 var(--mincho); }
 .tokuho span { font-size: 14px; font-weight: 700; line-height: 1.5; display: block; }
@@ -57,6 +58,22 @@ p, li div, figcaption { text-wrap: pretty; }
 .deai .shots { display: grid; grid-template-columns: minmax(0, 1.86fr) minmax(0, 1fr); gap: 20px 26px; align-items: start; }
 .deai .shot:first-child { grid-row: 1 / 3; }
 .story .folio { position: absolute; left: var(--edge); bottom: 24px; }
+
+/* 第一章の絵巻。右から左へ読む */
+.emaki { position: relative; background: var(--shu); color: #fff; padding: 76px 0 72px; }
+.emaki .atama { display: grid; grid-template-columns: auto minmax(0, 30em); gap: 18px clamp(32px, 5vw, 84px); align-items: end; justify-content: space-between; padding: 0 var(--edge) 38px; }
+.emaki h2 { font-size: clamp(38px, 6vw, 100px); letter-spacing: -.03em; line-height: 1.12; }
+.maki { --kami: #ecdfc2; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); direction: rtl; margin: 0 clamp(14px, 2.4vw, 42px); padding: 34px clamp(10px, 1.4vw, 24px) 30px; background: linear-gradient(#b9a888, #b9a888) 0 12px / 100% 1px no-repeat, linear-gradient(#b9a888, #b9a888) 0 calc(100% - 12px) / 100% 1px no-repeat, var(--kami); color: var(--navy); }
+.maki::before, .maki::after { content: ""; position: absolute; top: -14px; bottom: -14px; width: clamp(14px, 1.7vw, 28px); background: linear-gradient(90deg, #a08a5f, #f7edd4 38%, #d9c69b 66%, #8d774d); }
+.maki::before { left: calc(clamp(14px, 1.7vw, 28px) * -.5); }
+.maki::after { right: calc(clamp(14px, 1.7vw, 28px) * -.5); }
+.maki article { direction: ltr; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px clamp(8px, .9vw, 16px); padding: 0 clamp(12px, 1.5vw, 26px); align-content: start; }
+.maki article + article { border-right: 1px solid #c9b894; }
+.maki h3 { grid-column: 2; grid-row: 1; font-size: clamp(30px, 3.15vw, 54px); line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; }
+.maki h3 small { display: block; font-size: .42em; color: var(--shu); margin-block-end: .5em; letter-spacing: .06em; }
+.maki img { grid-column: 1; grid-row: 1; width: 100%; height: clamp(330px, 32vw, 560px); object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 6% 94%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 6% 94%, transparent); mask-composite: intersect; }
+.maki p { grid-column: 1 / -1; font-size: 15px; line-height: 1.85; }
+.emaki .folio { position: absolute; left: var(--edge); bottom: 24px; }
 
 /* 影視 */
 .eishi { position: relative; background: var(--navy); color: #fff; }
@@ -85,6 +102,15 @@ p, li div, figcaption { text-wrap: pretty; }
 .battle li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 15px; line-height: 1.75; }
 .battle li strong { display: block; font-weight: 900; font-size: 17px; }
 .battle .side { grid-row: 1 / 3; grid-column: 2; display: grid; gap: 26px; align-content: start; }
+.ko { font-size: clamp(25px, 3vw, 50px); letter-spacing: -.02em; }
+.ikusa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 22px; }
+.battle > .ko { margin-top: 72px; }
+.waza { margin: 72px calc(var(--edge) * -1) 0; }
+.waza .ko, .waza > p { margin-left: var(--edge); margin-right: var(--edge); }
+.waza > p { max-width: 44em; margin-top: 12px; }
+.ikusa img { width: 100%; }
+.kiri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 26px; padding: 4px 0; background: var(--navy); }
+.kiri img { width: 100%; }
 .battle .folio { position: absolute; left: var(--edge); bottom: 24px; }
 
 /* 隊士 */
@@ -126,21 +152,37 @@ p, li div, figcaption { text-wrap: pretty; }
 .ijin .txt { background: var(--paper); padding: 22px clamp(14px, 1.9vw, 34px) 34px; font-size: 15px; line-height: 1.8; }
 .ijin .yaku { font-weight: 900; line-height: 1.4; margin-bottom: 6px; }
 .ijin .kotoba { font: 800 clamp(18px, 1.5vw, 24px)/1.5 var(--mincho); margin-bottom: 8px; text-indent: -.5em; padding-left: .5em; word-break: auto-phrase; text-wrap: balance; }
-.rekishi .chu { background: var(--paper); font-size: 13px; padding: 4px var(--edge) 62px; }
+.shijitsu { background: var(--paper); display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); align-items: center; }
+.shijitsu img { width: 100%; }
+.shijitsu > div { padding: 34px var(--edge); }
+.shijitsu h2 { font-size: clamp(28px, 3.3vw, 56px); letter-spacing: -.02em; }
+.shijitsu p { margin-top: 16px; max-width: 34em; }
+.rekishi .chu { background: var(--paper); font-size: 13px; padding: 22px var(--edge) 62px; }
 .rekishi .folio { position: absolute; left: var(--edge); bottom: 24px; }
 
 /* 日々と歴史 */
-.hibi { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 76px; }
+.hibi { position: relative; border-top: 4px solid var(--navy); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 76px; }
 .hibi article { display: flex; flex-direction: column; }
 .hibi figure { position: relative; }
 .hibi figure img { width: 100%; }
-.hibi figcaption { position: absolute; left: 0; bottom: 0; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; padding: 7px 10px; }
 .hibi h2 { font-size: clamp(28px, 3.5vw, 58px); letter-spacing: -.02em; }
 .hibi .bun { padding: 34px var(--edge) 0; }
 .hibi .bun p { margin-top: 16px; max-width: 36em; }
-.hibi .second { flex-direction: column-reverse; justify-content: flex-end; }
-.hibi .second .bun { padding: 64px var(--edge) 34px; }
+.hibi .bun .shot { margin-top: 30px; }
 .hibi .folio { position: absolute; right: var(--edge); bottom: 24px; }
+
+/* 帳面 */
+.chomen { position: relative; background: var(--yamabuki); padding: 0 var(--edge) 76px; }
+.chomen .na { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); align-items: center; margin: 0 calc(var(--edge) * -1); }
+.chomen .na img { width: 100%; }
+.chomen .na > div { padding: 40px var(--edge); }
+.chomen h2 { font-size: clamp(32px, 3.9vw, 66px); letter-spacing: -.02em; }
+.chomen .na p { margin-top: 16px; max-width: 30em; }
+.mitsu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; padding-top: 48px; }
+.mitsu figcaption b { display: block; font: 800 22px/1.5 var(--mincho); text-indent: 0; }
+.mitsu .shot figcaption { padding-left: 0; text-indent: 0; }
+.mitsu .shot figcaption::before { content: none; }
+.chomen .folio { position: absolute; left: var(--edge); bottom: 24px; }
 
 /* 奥付 */
 .owari { position: relative; color: #fff; background: var(--navy) url(img/veranda.webp) 60% 40% / cover; }
@@ -171,6 +213,16 @@ p, li div, figcaption { text-wrap: pretty; }
   .deai .tate { order: 0; writing-mode: horizontal-tb; height: auto; font-size: inherit; }
   .deai .shots { grid-template-columns: 1fr; }
   .deai .shot:first-child { grid-row: auto; }
+  .emaki { padding-top: 52px; }
+  .emaki .atama { grid-template-columns: 1fr; padding-bottom: 32px; }
+  .emaki h2 { font-size: 12.6vw; }
+  .maki { grid-template-columns: 1fr; margin: 0 20px; padding: 30px 8px 26px; row-gap: 26px; }
+  .maki article + article { border-right: 0; border-top: 1px solid #c9b894; padding-top: 26px; }
+  .maki h3 { font-size: min(10.4vw, 64px); }
+  .maki img { height: 88vw; max-height: 620px; }
+  .hibi article + article { margin-top: 52px; }
+  .ikusa, .mitsu, .shijitsu, .chomen .na { grid-template-columns: 1fr; }
+  .kiri { grid-template-columns: 1fr 1fr; }
   .eishi .pair { height: 92vw; }
   .eishi .pair img { width: 100%; height: 56%; }
   .eishi .pair .a { clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); object-position: 60% 40%; }
